@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GRADE COMPUTATION</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      background: #f7f7f7;
+      padding: 30px;
+    }
+    .container {
+      background: white;
+      width: 320px;
+      margin: auto;
+      padding: 20px;
+      border-radius: 12px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+    }
+    input {
+      width: 90%;
+      margin: 5px 0;
+      padding: 8px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+    }
+    button {
+      width: 100%;
+      background: #8A2BE2;
+      color: white;
+      border: none;
+      padding: 10px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover {
+      background #4CAF50
+    }
+    #result {
+      margin-top: 15px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="container">
+    <h2>GRADE COMPUTATION</h2>
+    <label>Quiz:</label>
+    <input type="number" id="quiz" placeholder="Enter Quiz grade"><br>
+    <label>Attendance:</label>
+    <input type="number" id="attendance" placeholder="Enter Attendance grade"><br>
+    <label>Final:</label>
+    <input type="number" id="final" placeholder="Enter Final grade"><br>
+    <button onclick="computeGrade()">Compute</button>
+
+    <div id="result"></div>
+  </div>
+
+  <script>
+    function computeGrade() {
+      let prelim = parseFloat(document.getElementById("quiz").value);
+      let midterm = parseFloat(document.getElementById("attendance").value);
+      let final = parseFloat(document.getElementById("final").value);
+
+      if (isNaN(prelim) || isNaN(midterm) || isNaN(final)) {
+        document.getElementById("result").innerHTML = "Please enter all grades.";
+        return;
+      }
+
+      let average = (prelim + midterm + final) / 3;
+      let remark = average >= 75 ? "PASSED ✅" : "FAILED ❌";
+
+      document.getElementById("result").innerHTML =
+        Average Grade: ${average.toFixed(2)}<br>Remark: ${remark};
+    }
+  </script>
+
+</body>
+</html>
